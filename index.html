@@ -11,13 +11,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
   // ── EMAILJS SETUP ──
-  // STEP 1: Go to https://www.emailjs.com and create a free account
-  // STEP 2: Add an Email Service (Gmail) → copy your Service ID below
-  // STEP 3: Create an Email Template → copy your Template ID below
-  // STEP 4: Go to Account → API Keys → copy your Public Key below
   (function(){
     emailjs.init({
-      publicKey: "NFRSNGiK6ZpwiKjpN", // 🔑 Replace with your EmailJS Public Key
+      publicKey: "NFRSNGiK6ZpwiKjpN", 
     });
   })();
 </script>
@@ -107,7 +103,7 @@ img{max-width:100%}
   #nav.scrolled{padding:.65rem 1.5rem}
 }
 
-/* ══ SECTION COMMON ══ */
+/* ── SECTION COMMON ── */
 section{position:relative;z-index:1}
 .sec-inner{max-width:1180px;margin:0 auto;padding:7rem 2rem}
 .sec-eye{font-family:var(--fh);font-size:.75rem;font-weight:700;letter-spacing:.2em;color:var(--acc);text-transform:uppercase;margin-bottom:.55rem;display:flex;align-items:center;gap:.6rem}
@@ -137,7 +133,6 @@ section{position:relative;z-index:1}
   animation: floatPlanet 8s ease-in-out infinite;
 }
 @keyframes floatPlanet {
-  /* Using CSS Variables populated by JS for parallax + CSS for floating */
   0%, 100% { transform: translateY(calc(-50% + var(--py, 0px))) translateX(var(--px, 0px)); }
   50% { transform: translateY(calc(-50% - 20px + var(--py, 0px))) translateX(var(--px, 0px)); }
 }
@@ -163,10 +158,10 @@ section{position:relative;z-index:1}
 .hero-eyebrow .line{display:inline-block;width:32px;height:1px;background:var(--acc)}
 .hero-title{font-family:var(--fh);font-size:clamp(3.2rem,8vw,6.5rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:1.3rem}
 .hero-title .name {
-  font-family: var(--fh); /* Applies Bricolage Grotesque */
-  color: var(--acc); /* Keeps your original purple color */
-  font-weight: 800; /* Maximum bold weight for Bricolage */
-  letter-spacing: -0.02em; /* Tightens it up for that blocky, modern feel */
+  font-family: var(--fh);
+  color: var(--acc);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   display: block;
   margin-top: 0.1rem;
 }
@@ -304,6 +299,8 @@ section{position:relative;z-index:1}
   background:var(--bg2);border:1px solid var(--border);
   border-radius:14px;overflow:hidden;
   transition:border-color .3s,transform .3s;
+  display:flex;
+  flex-direction:column;
 }
 .pj-card:hover{border-color:var(--border2);transform:translateY(-4px)}
 .pj-card.featured{grid-column:1/-1}
@@ -326,28 +323,61 @@ section{position:relative;z-index:1}
 .pj-mbody{padding:10px}
 .ml{height:6px;background:rgba(255,255,255,.07);border-radius:3px;margin-bottom:7px}
 .mb{height:24px;background:rgba(124,58,237,.12);border-radius:4px;margin-top:9px}
-.pj-body{padding:1.5rem}
+.pj-body{padding:1.5rem;flex-grow:1;display:flex;flex-direction:column}
 .pj-num{font-family:var(--fh);font-size:.7rem;letter-spacing:.15em;color:var(--acc);font-weight:700;text-transform:uppercase;margin-bottom:.4rem}
 .pj-title{font-family:var(--fh);font-size:1.25rem;font-weight:800;margin-bottom:.65rem;letter-spacing:.01em}
 .pj-desc{color:var(--muted);font-size:.84rem;line-height:1.65;margin-bottom:.9rem}
 .pj-bullets{margin-bottom:.9rem}
 .pj-bullet{color:var(--muted);font-size:.82rem;padding:.28rem 0;padding-left:1.1rem;position:relative;line-height:1.5}
 .pj-bullet::before{content:'▸';position:absolute;left:0;color:var(--acc);font-size:.78rem;top:.3rem}
-.pj-tags{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:1.1rem}
+.pj-tags{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:1.4rem}
 .ptag{
   background:var(--acc-glow2);border:1px solid var(--border2);
-  color:var(--acc-light);font-size:.71rem;padding:.2rem .55rem;border-radius:4px;font-weight:500;
+  color:var(--acc-light);font-size:.71rem;padding:.2rem .55rem;border-radius:4px;font-weight:500}
+.pj-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: auto;
 }
-.pj-link{
-  display:inline-flex;align-items:center;gap:.4rem;
-  color:var(--acc);font-size:.82rem;font-weight:700;letter-spacing:.04em;
-  transition:gap .2s,color .2s;
+.pj-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+  flex: 1;
 }
-.pj-link svg{width:14px;height:14px;transition:transform .2s}
-.pj-link:hover{color:var(--acc2)}
-.pj-link:hover svg{transform:translateX(4px)}
+.pj-link-primary {
+  background: var(--acc);
+  color: #fff;
+}
+.pj-link-primary:hover {
+  background: var(--acc2);
+}
+.pj-link-secondary {
+  border: 1px solid rgba(124,58,237,.3);
+  color: var(--acc-light);
+  background: var(--acc-glow2);
+}
+.pj-link-secondary:hover {
+  border-color: var(--acc);
+  background: var(--acc-glow);
+}
+.pj-link svg {
+  width: 14px;
+  height: 14px;
+}
 
-@media(max-width:860px){.projects-grid{grid-template-columns:1fr}.pj-card.featured{grid-column:auto}}
+@media(max-width:860px){
+  .projects-grid{grid-template-columns:1fr}
+  .pj-card.featured{grid-column:auto}
+  .pj-actions{flex-direction:column;gap:0.5rem}
+}
 @media(max-width:500px){
   .pj-preview{height:150px}
   .pj-card.featured .pj-preview{height:165px}
@@ -451,12 +481,6 @@ section{position:relative;z-index:1}
 }
 .soc-btn svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
 .soc-btn:hover{border-color:var(--acc);color:var(--acc-light);background:var(--acc-glow2)}
-
-@media(max-width:900px){
-  .contact-grid{grid-template-columns:1fr;gap:3rem}
-  .form-row2{grid-template-columns:1fr 1fr}
-}
-@media(max-width:480px){.form-row2{grid-template-columns:1fr}}
 
 /* ══ FOOTER ══ */
 footer{
@@ -562,7 +586,7 @@ footer{
       </a>
     </div>
     <div class="hero-stats">
-      <div class="hstat"><div class="hstat-num">3+</div><div class="hstat-label">Projects Built</div></div>
+      <div class="hstat"><div class="hstat-num">4</div><div class="hstat-label">Projects Built</div></div>
       <div class="hstat-div"></div>
       <div class="hstat"><div class="hstat-num">8.67</div><div class="hstat-label">CGPA</div></div>
       <div class="hstat-div"></div>
@@ -631,7 +655,7 @@ footer{
         <div class="acard reveal d2">
           <div class="acard-head">
             <div class="acard-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
-            <div class="acard-title">Club Activity</div>
+            <div class="nav-logo">Club Activity</div>
           </div>
           <div class="acard-body">Student Member — <strong style="color:var(--text)">Computer Society of India (CSI)</strong>. Actively participating in tech talks, coding events, and community building within the college.</div>
         </div>
@@ -743,7 +767,7 @@ footer{
         </div>
         <div class="pj-body">
           <div class="pj-num">01 — Featured Project</div>
-          <div class="pj-title">QuickCommerce — Grocery Application</div>
+          <div class="pj-title">QuickCommerce — Grocery Web Application</div>
           <div class="pj-desc">A full-stack MERN grocery e-commerce platform with secure authentication, real-time order tracking, and delivery agent management. Built for scale and security.</div>
           <div class="pj-bullets">
             <div class="pj-bullet">Secure login with JWT/OTP authentication and role-based access control</div>
@@ -754,7 +778,15 @@ footer{
           <div class="pj-tags">
             <span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">Express</span><span class="ptag">MongoDB</span><span class="ptag">JWT</span><span class="ptag">OTP</span><span class="ptag">Stripe</span><span class="ptag">Leaflet</span><span class="ptag">REST APIs</span>
           </div>
-          <a href="#" class="pj-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <div class="pj-actions">
+            <a href="https://github.com/Suruthika-J/Freshbasket-MCP.git" target="_blank" class="pj-link pj-link-secondary">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              Source Code
+            </a>
+            <a href="https://freshbasket-mcp.vercel.app/" target="_blank" class="pj-link pj-link-primary">
+              Launch Web App →
+            </a>
+          </div>
         </div>
       </div>
 
@@ -790,7 +822,15 @@ footer{
           <div class="pj-tags">
             <span class="ptag">Flutter</span><span class="ptag">Dart</span><span class="ptag">Firebase</span><span class="ptag">Firebase Auth</span><span class="ptag">Firebase Storage</span>
           </div>
-          <a href="#" class="pj-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <div class="pj-actions">
+            <a href="https://github.com/Suruthika-J/campusmart_mobile_App.git" target="_blank" class="pj-link pj-link-secondary">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              Source Code
+            </a>
+            <a href="https://drive.google.com/file/d/1jdp0IB-2U3jDgpTO5_KLt5mn7I9XICRy/view?usp=drive_link" target="_blank" class="pj-link pj-link-primary">
+              Download APK ↓
+            </a>
+          </div>
         </div>
       </div>
 
@@ -832,7 +872,62 @@ footer{
           <div class="pj-tags">
             <span class="ptag">React.js</span><span class="ptag">Node.js</span><span class="ptag">Express.js</span><span class="ptag">MongoDB</span><span class="ptag">AI/NLP APIs</span><span class="ptag">Socket.io</span><span class="ptag">REST APIs</span>
           </div>
-          <a href="#" class="pj-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <div class="pj-actions">
+            <a href="https://github.com/Suruthika-J/academic_advisor.git" target="_blank" class="pj-link pj-link-secondary">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              Source Code
+            </a>
+            <a href="https://academicadvisor.vercel.app/" target="_blank" class="pj-link pj-link-primary">
+              Consult Advisor →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pj-card reveal d1">
+        <div class="pj-preview">
+          <div class="pj-grid-bg"></div>
+          <div class="pj-mockup" style="transform: translateX(-50%) translateY(10px);">
+            <div class="pj-mbar">
+              <div class="mbd" style="background:#7C3AED"></div>
+              <div class="mbd" style="background:#f59e0b"></div>
+              <div class="mbd" style="background:#22c55e"></div>
+            </div>
+            <div class="pj-mbody">
+              <div class="ml" style="width:40%; background:rgba(124,58,237,.4)"></div>
+              <div style="display:flex; gap:10px; margin-top:12px;">
+                <div style="height:12px; flex:2; background:rgba(255,255,255,.07); border-radius:3px"></div>
+                <div style="height:12px; flex:1; background:rgba(255,255,255,.07); border-radius:3px"></div>
+              </div>
+              <div style="display:flex; gap:10px; margin-top:8px;">
+                <div style="height:12px; flex:1; background:rgba(255,255,255,.07); border-radius:3px"></div>
+                <div style="height:12px; flex:2; background:rgba(255,255,255,.07); border-radius:3px"></div>
+              </div>
+              <div class="mb" style="background:linear-gradient(90deg, var(--acc), var(--acc2))"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pj-body">
+          <div class="pj-num">04</div>
+          <div class="pj-title">Flight Ticket Price Prediction</div>
+          <div class="pj-desc">A data science web application that predicts airline fares based on historical metrics, routes, timings, and carrier operators.</div>
+          <div class="pj-bullets">
+            <div class="pj-bullet">Exploratory Data Analysis (EDA) and data cleansing performed on structural airline datasets</div>
+            <div class="pj-bullet">Optimized machine learning regression models for accurate market valuation outputs</div>
+            <div class="pj-bullet">Interactive web container UI generated for dynamic parameter queries and response rendering</div>
+          </div>
+          <div class="pj-tags">
+            <span class="ptag">Data Science</span><span class="ptag">Machine Learning</span><span class="ptag">Python</span><span class="ptag">Flask/Render</span><span class="ptag">Pandas</span><span class="ptag">Scikit-Learn</span>
+          </div>
+          <div class="pj-actions">
+            <a href="https://github.com/Suruthika-J/Flight_Ticket_Price_Prediction.git" target="_blank" class="pj-link pj-link-secondary">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              Source Code
+            </a>
+            <a href="https://flight-ticket-price-prediction-xyi0.onrender.com" target="_blank" class="pj-link pj-link-primary">
+              Predict Fare →
+            </a>
+          </div>
         </div>
       </div>
 
@@ -993,15 +1088,10 @@ footer{
 <script>
 /* ── INTERACTIVE PLANET PARALLAX ── */
 document.addEventListener('mousemove', e => {
-  // Calculates mouse position relative to the center of the screen
   const x = (window.innerWidth / 2 - e.pageX) / 35;
   const y = (window.innerHeight / 2 - e.pageY) / 35;
-  
-  // Sets CSS variables on the root document that the planet animation uses
   document.documentElement.style.setProperty('--px', `${x}px`);
   document.documentElement.style.setProperty('--py', `${y}px`);
-  
-  // The moon moves faster (x * 1.5) to create a 3D depth effect
   document.documentElement.style.setProperty('--mx', `${x * 1.5}px`);
   document.documentElement.style.setProperty('--my', `${y * 1.5}px`);
 });
@@ -1097,7 +1187,6 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   const btn     = form.querySelector('.form-submit');
   const errBox  = document.getElementById('formError');
 
-  // ── Basic client-side validation ──
   const firstName = form.first_name.value.trim();
   const lastName  = form.last_name.value.trim();
   const email     = form.reply_to.value.trim();
@@ -1115,13 +1204,11 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
 
   hideError();
 
-  // ── Sending state ──
   const orig = btn.textContent;
   btn.textContent = 'Sending…';
   btn.disabled = true;
   btn.style.opacity = '.7';
 
-  // ── EmailJS send ──
   emailjs.send(
     'service_rrcdxxt',
     'template_owtcyqf',
